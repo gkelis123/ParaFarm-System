@@ -634,6 +634,39 @@ html.agro-dark .ency17.ency17-compact{--e17-line:#405d50;--e17-muted:#b1c9bc;--e
 .ency17.ency17-compact :is(button,a,summary):focus-visible{outline:2px solid var(--e17-link);outline-offset:3px}
 @media(max-width:480px){.ency17.ency17-compact{padding:11px 12px 9px}.ency17.ency17-compact button{min-height:40px;padding:7px 9px}.ency17.ency17-compact .e17related summary{min-height:42px;padding-top:5px}.ency17.ency17-compact .e17sources a{padding:8px 0}.ency17.ency17-compact .e17related-list button{max-width:100%}}
 </style>
+<style id="premium-detail-metrics">
+.crop-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.crop-metric{--metric-color:#285a49;--metric-line:#d8e6dc;--metric-bg:#f3f8f4;--metric-label:#566c60;min-width:0;display:grid;align-content:center;gap:7px;min-height:84px;padding:13px 12px;border:1px solid var(--metric-line);border-radius:14px;background:linear-gradient(135deg,var(--metric-bg),var(--surface,#fff));box-shadow:0 3px 12px #16382e06}
+.crop-metric span{font-size:11.5px;font-weight:650;line-height:1.35;color:var(--metric-label);overflow-wrap:anywhere}
+.crop-metric strong{display:block;color:var(--metric-color);font-size:clamp(14px,1.35vw,17px);font-weight:750;line-height:1.3;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.crop-metric.metric-ph{--metric-color:#326c57}
+.crop-metric.metric-temperature{--metric-color:#9b4c29;--metric-bg:#fff7ef;--metric-line:#ead8cb}
+.crop-metric.metric-water{--metric-color:#176d91;--metric-bg:#eff8fc;--metric-line:#cee3ec}
+.crop-metric.metric-nutrition{--metric-color:#1b754e;--metric-bg:#eef8ef;--metric-line:#cee5d4}
+.crop-metric.metric-yield{--metric-color:#8a590e;--metric-bg:#fff9ed;--metric-line:#e9dfc8}
+html.agro-dark .crop-metric{--metric-color:#e3f2e8;--metric-line:#426054;--metric-bg:#294238;--metric-label:#b7cfc2;background:linear-gradient(135deg,var(--metric-bg),#21362e);box-shadow:none}
+html.agro-dark .crop-metric.metric-ph{--metric-color:#a8e1c2}
+html.agro-dark .crop-metric.metric-temperature{--metric-color:#ffc39a;--metric-line:#625044;--metric-bg:#3e342d}
+html.agro-dark .crop-metric.metric-water{--metric-color:#a2e3fa;--metric-line:#375e6d;--metric-bg:#243c46}
+html.agro-dark .crop-metric.metric-nutrition{--metric-color:#a9e9bd;--metric-line:#41654e;--metric-bg:#294237}
+html.agro-dark .crop-metric.metric-yield{--metric-color:#f6d48f;--metric-line:#66583e;--metric-bg:#3e382a}
+.crop-protection-neutral{--risk-accent:#396d58;--risk-tint:#e4f0e9;--risk-border:#d1e4d8;--risk-bg:#f4faf6;--risk-text:#2c4035}
+.crop-protection-sky{--risk-accent:#216b8c;--risk-tint:#e4f2f8;--risk-border:#cce2ec;--risk-bg:#f4faff;--risk-text:#293d48}
+.crop-protection-green{--risk-accent:#21764e;--risk-tint:#e1f3e7;--risk-border:#cce4d3;--risk-bg:#f3fbf5;--risk-text:#294436}
+.crop-protection-purple{--risk-accent:#655297;--risk-tint:#ece8f8;--risk-border:#dfd7f0;--risk-bg:#faf7ff;--risk-text:#3c344e}
+html.agro-dark .crop-protection-neutral{--risk-accent:#b2e0c6;--risk-tint:#314b40;--risk-border:#486354;--risk-bg:#2b4238;--risk-text:#e6f1e9}
+html.agro-dark .crop-protection-sky{--risk-accent:#a3dff7;--risk-tint:#314b58;--risk-border:#42616c;--risk-bg:#293f48;--risk-text:#e4f0f3}
+html.agro-dark .crop-protection-green{--risk-accent:#b0ebc2;--risk-tint:#324d3b;--risk-border:#47674f;--risk-bg:#2b4336;--risk-text:#e7f3e9}
+html.agro-dark .crop-protection-purple{--risk-accent:#d1c2ff;--risk-tint:#443a56;--risk-border:#60516d;--risk-bg:#382f46;--risk-text:#eeeaf6}
+.detail-info-grid{gap:10px}
+.detail-info-grid .crop-protection-card{padding:13px 16px 14px;border-radius:16px}
+.detail-info-grid .crop-protection-card h4 .premium-icon{width:32px;height:32px;flex-basis:32px;border-radius:10px}
+.detail-info-grid .crop-protection-card h4 .premium-icon svg{width:18px;height:18px}
+.detail-info-grid .crop-protection-card p{font-size:14px;line-height:1.6;margin:4px 0 0 44px}
+html.agro-dark #detail-modal-content .ag-photo figcaption,html.agro-dark #detail-modal-content .ag-photo figcaption a{color:#b4d2c2!important}
+html.agro-dark #detail-modal>div>button:first-child{background:#28483c!important;color:#e3f1e9!important;border:1px solid #6b8c79}
+@media(max-width:550px){.crop-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.crop-metric{min-height:77px;padding:11px 10px;border-radius:12px}.crop-metric strong{font-size:14px}.crop-metric span{font-size:11px}.detail-info-grid .crop-protection-card{padding:12px 13px}.detail-info-grid .crop-protection-card p{margin-left:42px;font-size:13.5px}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
 <!-- ==================== HEADER & LOGO ==================== -->
@@ -2276,13 +2309,13 @@ window.addEventListener('DOMContentLoaded',()=>{document.documentElement.classLi
                         <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">${c.name}</h2>
                         <p class="text-sm italic text-slate-500">${c.sci}</p>
                     </div>
-                    ${c.note ? `<section class="rounded-2xl border border-slate-200 bg-slate-50 p-4"><h3 class="font-bold mb-2">Χαρακτηριστικά και χρήση</h3><p>${c.note}</p></section>` : `<div class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs">
-                        <div><span class="text-slate-400 block">Άριστο pH</span><strong class="text-slate-800 text-sm">${c.ph}</strong></div>
-                        <div><span class="text-slate-400 block">Θερμοκρασία</span><strong class="text-slate-800 text-sm">${c.temp}</strong></div>
-                        <div><span class="text-slate-400 block">Άρδευση</span><strong class="text-sky-700 text-sm">${c.irr}</strong></div>
-                        <div><span class="text-slate-400 block">Λίπανση N-P-K</span><strong class="text-emerald-700 text-sm">${c.npk}</strong></div>
-                        <div><span class="text-slate-400 block">Αποστάσεις / Σπορά</span><strong class="text-slate-800 text-sm">${c.dist}</strong></div>
-                        <div><span class="text-slate-400 block">Μέση Απόδοση</span><strong class="text-amber-700 text-sm">${c.yield}</strong></div>
+                    ${c.note ? `<section class="rounded-2xl border border-slate-200 bg-slate-50 p-4"><h3 class="font-bold mb-2">Χαρακτηριστικά και χρήση</h3><p>${c.note}</p></section>` : `<div class="crop-metrics">
+                        <div class="crop-metric metric-ph"><span>Άριστο pH</span><strong>${c.ph}</strong></div>
+                        <div class="crop-metric metric-temperature"><span>Θερμοκρασία</span><strong>${c.temp}</strong></div>
+                        <div class="crop-metric metric-water"><span>Άρδευση</span><strong>${c.irr}</strong></div>
+                        <div class="crop-metric metric-nutrition"><span>Λίπανση N-P-K</span><strong>${c.npk}</strong></div>
+                        <div class="crop-metric metric-spacing"><span>Αποστάσεις / Σπορά</span><strong>${c.dist}</strong></div>
+                        <div class="crop-metric metric-yield"><span>Μέση Απόδοση</span><strong>${c.yield}</strong></div>
                     </div>
                     <div class="crop-protection">
                         <section class="crop-protection-card crop-protection-disease">
@@ -2310,27 +2343,27 @@ window.addEventListener('DOMContentLoaded',()=>{document.documentElement.classLi
                         <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">${d.name}</h2>
                         <p class="text-sm italic text-slate-500">${d.sci}</p>
                     </div>
-                    <div class="space-y-3 text-xs">
-                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-                            <span class="font-extrabold text-slate-500 uppercase block mb-1">🌿 Ξενιστές (Καλλιέργειες)</span>
-                            <p class="text-slate-900 font-bold text-sm">${d.hosts}</p>
-                        </div>
-                        ${d.cond ? `<div class="p-3.5 rounded-2xl bg-sky-50/70 border border-sky-200">
-                            <span class="font-extrabold text-sky-900 uppercase block mb-1">🌡️ Ευνοϊκές Συνθήκες</span>
-                            <p class="text-slate-800 font-medium">${d.cond}</p>
-                        </div>` : ''}
-                        <div class="p-3.5 rounded-2xl bg-rose-50/70 border border-rose-200">
-                            <span class="font-extrabold text-rose-900 uppercase block mb-1">🔍 Συμπτωματολογία</span>
-                            <p class="text-slate-800 leading-relaxed">${d.symptoms}</p>
-                        </div>
-                        ${d.cult ? `<div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200">
-                            <span class="font-extrabold text-amber-900 uppercase block mb-1">🚜 Καλλιεργητικά & Προληπτικά Μέτρα</span>
-                            <p class="text-slate-800 leading-relaxed">${d.cult}</p>
-                        </div>` : ''}
-                        ${d.act ? `<div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
-                            <span class="font-extrabold text-emerald-900 uppercase block mb-1">🧪 Δραστικές Ουσίες (FRAC)</span>
-                            <p class="text-emerald-900 font-bold">${d.act}</p>
-                        </div>` : ''}
+                    <div class="crop-protection detail-info-grid">
+                        <section class="crop-protection-card crop-protection-neutral">
+                            <h4>🌿 Ξενιστές (Καλλιέργειες)</h4>
+                            <p>${d.hosts}</p>
+                        </section>
+                        ${d.cond ? `<section class="crop-protection-card crop-protection-sky">
+                            <h4>🌡️ Ευνοϊκές Συνθήκες</h4>
+                            <p>${d.cond}</p>
+                        </section>` : ''}
+                        <section class="crop-protection-card crop-protection-disease">
+                            <h4>🔍 Συμπτωματολογία</h4>
+                            <p>${d.symptoms}</p>
+                        </section>
+                        ${d.cult ? `<section class="crop-protection-card crop-protection-pest">
+                            <h4>🚜 Καλλιεργητικά & Προληπτικά Μέτρα</h4>
+                            <p>${d.cult}</p>
+                        </section>` : ''}
+                        ${d.act ? `<section class="crop-protection-card crop-protection-green">
+                            <h4>🧪 Δραστικές Ουσίες (FRAC)</h4>
+                            <p>${d.act}</p>
+                        </section>` : ''}
                     </div>
                 </div>
             `;
@@ -2348,31 +2381,31 @@ window.addEventListener('DOMContentLoaded',()=>{document.documentElement.classLi
                         <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">${p.name}</h2>
                         <p class="text-sm italic text-slate-500">${p.sci}</p>
                     </div>
-                    <div class="space-y-3 text-xs">
-                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-                            <span class="font-extrabold text-slate-500 uppercase block mb-1">🌿 Καλλιέργειες-Ξενιστές</span>
-                            <p class="text-slate-900 font-bold text-sm">${p.hosts}</p>
-                        </div>
-                        ${p.cycle ? `<div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200">
-                            <span class="font-extrabold text-amber-900 uppercase block mb-1">🔄 Βιολογικός Κύκλος</span>
-                            <p class="text-slate-800 font-medium">${p.cycle}</p>
-                        </div>` : ''}
-                        <div class="p-3.5 rounded-2xl bg-rose-50/70 border border-rose-200">
-                            <span class="font-extrabold text-rose-900 uppercase block mb-1">🔍 Συμπτώματα & Ζημιές</span>
-                            <p class="text-slate-800 leading-relaxed">${p.symptoms}</p>
-                        </div>
-                        ${p.threshold ? `<div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200">
-                            <span class="font-extrabold text-indigo-900 uppercase block mb-1">📊 Όριο Επέμβασης (Economic Threshold)</span>
-                            <p class="text-indigo-950 font-bold">${p.threshold}</p>
-                        </div>` : ''}
-                        ${p.bio ? `<div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
-                            <span class="font-extrabold text-emerald-900 uppercase block mb-1">🐞 Βιολογική Αντιμετώπιση & Ωφέλιμα</span>
-                            <p class="text-emerald-950 font-medium">${p.bio}</p>
-                        </div>` : ''}
-                        ${p.chem ? `<div class="p-3.5 rounded-2xl bg-slate-900 text-white">
-                            <span class="font-extrabold text-amber-400 uppercase block mb-1">🧪 Χημικές Δραστικές Ουσίες (IRAC)</span>
-                            <p class="text-slate-100 font-bold">${p.chem}</p>
-                        </div>` : ''}
+                    <div class="crop-protection detail-info-grid">
+                        <section class="crop-protection-card crop-protection-neutral">
+                            <h4>🌿 Καλλιέργειες-Ξενιστές</h4>
+                            <p>${p.hosts}</p>
+                        </section>
+                        ${p.cycle ? `<section class="crop-protection-card crop-protection-pest">
+                            <h4>🔄 Βιολογικός Κύκλος</h4>
+                            <p>${p.cycle}</p>
+                        </section>` : ''}
+                        <section class="crop-protection-card crop-protection-disease">
+                            <h4>🔍 Συμπτώματα & Ζημιές</h4>
+                            <p>${p.symptoms}</p>
+                        </section>
+                        ${p.threshold ? `<section class="crop-protection-card crop-protection-purple">
+                            <h4>📊 Όριο Επέμβασης (Economic Threshold)</h4>
+                            <p>${p.threshold}</p>
+                        </section>` : ''}
+                        ${p.bio ? `<section class="crop-protection-card crop-protection-green">
+                            <h4>🐞 Βιολογική Αντιμετώπιση & Ωφέλιμα</h4>
+                            <p>${p.bio}</p>
+                        </section>` : ''}
+                        ${p.chem ? `<section class="crop-protection-card crop-protection-pest">
+                            <h4>🧪 Χημικές Δραστικές Ουσίες (IRAC)</h4>
+                            <p>${p.chem}</p>
+                        </section>` : ''}
                     </div>
                 </div>
             `;
