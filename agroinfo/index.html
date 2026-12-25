@@ -595,6 +595,24 @@ html{overflow-x:hidden;scroll-padding-top:120px}body>main{padding:14px 12px calc
 
 </style>
 <link rel="dns-prefetch" href="//thumb.wikimedia.org">
+<style id="crop-protection-design">
+.crop-protection{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.crop-protection-card{
+  --risk-accent:#a23158;--risk-tint:#fbe8ee;--risk-border:#ead0da;--risk-bg:#fff8fa;--risk-text:#382e35;
+  position:relative;min-width:0;padding:16px 19px 17px;border-radius:20px;border:1px solid var(--risk-border);
+  overflow:hidden;background:linear-gradient(112deg,var(--risk-bg),var(--surface,#fff));
+  box-shadow:0 6px 20px #17372b09,inset 3px 0 0 var(--risk-accent)
+}
+.crop-protection-pest{--risk-accent:#87520b;--risk-tint:#f8ecd5;--risk-border:#e7d8b8;--risk-bg:#fffbf2;--risk-text:#352f25}
+.crop-protection-card h4{display:flex;align-items:center;gap:12px;margin:0;color:var(--risk-accent);font-size:13px;font-weight:800;line-height:1.35;letter-spacing:.045em;text-transform:uppercase}
+.crop-protection-card h4 .premium-icon{display:inline-grid;place-items:center;flex:0 0 36px;width:36px;height:36px;margin:0;background:var(--risk-tint);color:var(--risk-accent);border:1px solid var(--risk-border);border-radius:11px;vertical-align:middle}
+.crop-protection-card h4 .premium-icon svg{width:20px;height:20px;stroke-width:1.8}
+.crop-protection-card p{margin:5px 0 0 48px;color:var(--risk-text);font-size:15px;font-weight:550;line-height:1.65;overflow-wrap:anywhere}
+html.agro-dark .crop-protection-disease{--risk-accent:#f8a9c2;--risk-tint:#49303d;--risk-border:#634553;--risk-bg:#332b34;--risk-text:#f2e7eb}
+html.agro-dark .crop-protection-pest{--risk-accent:#f0c77d;--risk-tint:#433a29;--risk-border:#655439;--risk-bg:#353329;--risk-text:#f1ece0}
+html.agro-dark .crop-protection-card{background:linear-gradient(112deg,var(--risk-bg),#20352f);box-shadow:0 6px 22px #080f0b22,inset 3px 0 0 var(--risk-accent)}
+@media(max-width:480px){.crop-protection-card{padding:14px 14px 15px;border-radius:16px}.crop-protection-card h4{font-size:12px;gap:10px;letter-spacing:.025em}.crop-protection-card h4 .premium-icon{width:32px;height:32px;flex-basis:32px;border-radius:10px}.crop-protection-card h4 .premium-icon svg{width:18px;height:18px}.crop-protection-card p{font-size:14px;margin:6px 0 0 42px;line-height:1.6}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
 <!-- ==================== HEADER & LOGO ==================== -->
@@ -2245,15 +2263,15 @@ window.addEventListener('DOMContentLoaded',()=>{document.documentElement.classLi
                         <div><span class="text-slate-400 block">Αποστάσεις / Σπορά</span><strong class="text-slate-800 text-sm">${c.dist}</strong></div>
                         <div><span class="text-slate-400 block">Μέση Απόδοση</span><strong class="text-amber-700 text-sm">${c.yield}</strong></div>
                     </div>
-                    <div class="space-y-3 text-sm">
-                        <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
-                            <h4 class="font-extrabold text-rose-900 text-xs uppercase mb-1">🦠 Κύριες Ασθένειες</h4>
-                            <p class="text-slate-700 text-xs font-medium">${c.dis}</p>
-                        </div>
-                        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
-                            <h4 class="font-extrabold text-amber-900 text-xs uppercase mb-1">🐛 Κύριοι Εχθροί & Έντομα</h4>
-                            <p class="text-slate-700 text-xs font-medium">${c.pests}</p>
-                        </div>
+                    <div class="crop-protection">
+                        <section class="crop-protection-card crop-protection-disease">
+                            <h4>🦠 Κύριες Ασθένειες</h4>
+                            <p>${c.dis}</p>
+                        </section>
+                        <section class="crop-protection-card crop-protection-pest">
+                            <h4>🐛 Κύριοι Εχθροί & Έντομα</h4>
+                            <p>${c.pests}</p>
+                        </section>
                     </div>`}
                 </div>
             `;
